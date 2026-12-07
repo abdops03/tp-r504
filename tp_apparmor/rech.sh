@@ -1,13 +1,19 @@
 #!/bin/bash
 
-# Variables de base
-SUITE=$(lsb_release -cs)
-LOG_FILE="$HOME/rapport_cve.log"
-DATE=$(date "")
+# ------------------------------------------------
+# Script : rech.sh
+# But    : rechercher les vulnérabilités avec Debsecan
+# ------------------------------------------------
 
-# Comptage des CVE à mettre à jour 
-NB_CVE=$(debsecan --suite "$SUITE" --only-fixed | wc -l)
+# Fichier dans lequel on sauvegarde le résultat
+LOG="/var/log/debsecan.log"
 
-# Écriture dans le fichier de log
-echo "[$DATE] Nombre de failles corrigibles : $NB_CVE" >> "$LOG_FILE"
+# Date et heure de l'analyse
+echo "========================================" >> "$LOG"
+echo "Analyse du $(date)" >> "$LOG"
+echo "========================================" >> "$LOG"
 
+# Lancer Debsecan et sauvegarder le résultat
+debsecan --suite trixie --format detail >> "$LOG"
+
+echo "" >> "$LOG"
