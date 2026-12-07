@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 # ==========================================
@@ -17,10 +18,13 @@ DATE=$(date "+%Y-%m-%d")
 
 # Nom du fichier du jour
 FICHIER="$DOSSIER/$DATE.txt"
+# je recupere le codename de l'OS
+SUITE=$(lsb_release --codename --short)
 
 # Lancer Debsecan
 # Le résultat est enregistré dans le fichier du jour
-debsecan --suite trixie --format detail > "$FICHIER"
+debsecan --suite "$SUITE" --format detail > "$FICHIER"
+
 
 # Afficher un message de confirmation
 echo "Analyse terminée."
