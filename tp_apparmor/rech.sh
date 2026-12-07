@@ -1,19 +1,27 @@
 #!/bin/bash
 
-# ------------------------------------------------
+# ==========================================
 # Script : rech.sh
-# But    : rechercher les vulnérabilités avec Debsecan
-# ------------------------------------------------
+# But : lancer Debsecan et garder
+#       un fichier différent chaque jour
+# ==========================================
 
-# Fichier dans lequel on sauvegarde le résultat
-LOG="/var/log/debsecan.log"
+# Dossier où seront enregistrés les résultats
+DOSSIER="$HOME/historique-debsecan"
 
-# Date et heure de l'analyse
-echo "========================================" >> "$LOG"
-echo "Analyse du $(date)" >> "$LOG"
-echo "========================================" >> "$LOG"
+# Créer le dossier s'il n'existe pas
+mkdir -p "$DOSSIER"
 
-# Lancer Debsecan et sauvegarder le résultat
-debsecan --suite trixie --format detail >> "$LOG"
+# Récupérer la date du jour
+DATE=$(date "+%Y-%m-%d")
 
-echo "" >> "$LOG"
+# Nom du fichier du jour
+FICHIER="$DOSSIER/$DATE.txt"
+
+# Lancer Debsecan
+# Le résultat est enregistré dans le fichier du jour
+debsecan --suite trixie --format detail > "$FICHIER"
+
+# Afficher un message de confirmation
+echo "Analyse terminée."
+echo "Résultat enregistré dans : $FICHIER"
